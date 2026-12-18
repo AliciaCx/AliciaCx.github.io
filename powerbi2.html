@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Proyecto de análisis de tickets de soporte TI, cumplimiento SLA y rendimiento de agentes mediante Power BI.">
+
+  <title>Análisis de soporte TI | Portfolio</title>
+
+  <link rel="stylesheet" href="proyectos.css">
+</head>
+
+<body>
+
+<header>
+  <nav class="navbar">
+    <a href="index.html" class="logo">Alicia Casaux Vázquez</a>
+    <a href="index.html" class="back-home">← Volver al inicio</a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="project-hero">
+
+    <p class="intro">
+      PROYECTO DE ANÁLISIS DE DATOS · BUSINESS INTELLIGENCE
+    </p>
+
+    <h1>Análisis de tickets de soporte TI y cumplimiento SLA</h1>
+
+    <p>
+      Desarrollo de un dashboard interactivo en Power BI para estudiar
+      el volumen de incidencias, el cumplimiento de los acuerdos de
+      nivel de servicio (SLA) y el rendimiento de los equipos de
+      soporte técnico.
+    </p>
+
+    <div class="technologies">
+      <span>Power BI</span>
+      <span>Excel</span>
+      <span>Business Intelligence</span>
+      <span>Análisis de datos</span>
+      <span>Visualización de datos</span>
+    </div>
+
+  </section>
+
+
+  <section class="project-detail">
+
+    <!-- DESCRIPCIÓN DEL PROYECTO -->
+
+    <h2>Descripción del proyecto</h2>
+
+    <p>
+      Este proyecto parte de un archivo Excel con información sobre
+      1.809 tickets de soporte técnico registrados durante 2025.
+      El conjunto de datos recoge fechas de creación y cierre,
+      área solicitante, categoría y prioridad de la incidencia,
+      estado, agente asignado, horas de resolución, objetivo SLA
+      y satisfacción del usuario.
+    </p>
+
+    <p>
+      El objetivo es convertir estos registros operativos en
+      indicadores útiles para identificar desviaciones en los
+      tiempos de atención, analizar la carga de trabajo y apoyar
+      decisiones de mejora del servicio.
+    </p>
+
+    <p>
+      El resultado es un dashboard organizado en tres vistas
+      complementarias:
+      <strong>Resumen</strong>,
+      <strong>Análisis SLA</strong> y
+      <strong>Análisis Agentes</strong>.
+    </p>
+
+
+    <!-- ACLARACIÓN SOBRE EL PROYECTO -->
+
+    <h3>Sobre el proyecto</h3>
+
+    <p>
+      Proyecto personal de aprendizaje desarrollado con
+      <strong>Power BI</strong> a partir de datos proporcionados
+      como recursos de un tutorial de YouTube.
+      El dashboard ha sido elaborado por mí, tomando como
+      referencia el diseño y los pasos explicados en dicho tutorial.
+    </p>
+
+
+    <!-- OBJETIVOS -->
+
+    <h2>Objetivos</h2>
+
+    <div class="detail-card">
+
+      <p>
+        <strong>Seguimiento operativo:</strong>
+        analizar el volumen y la evolución mensual de tickets,
+        así como su distribución por áreas y categorías.
+      </p>
+
+      <p>
+        <strong>Evaluación de SLA:</strong>
+        comparar los tiempos de resolución con los objetivos
+        definidos para cada prioridad.
+      </p>
+
+      <p>
+        <strong>Análisis de equipos:</strong>
+        examinar la distribución de tickets abiertos y los
+        indicadores de rendimiento de los agentes.
+      </p>
+
+      <p>
+        <strong>Apoyo a decisiones:</strong>
+        detectar posibles cuellos de botella y proponer mejoras
+        en la gestión de incidencias.
+      </p>
+
+    </div>
+
+
+    <!-- DESARROLLO DEL PROYECTO -->
+
+    <h2>Desarrollo del proyecto</h2>
+
+
+    <!-- 1. EXPLORACIÓN -->
+
+    <div class="detail-card">
+
+      <h3>1. Exploración y preparación de los datos</h3>
+
+      <p>
+        El archivo de origen contiene cinco tablas:
+        <strong>Tickets</strong> (1.809 registros),
+        <strong>Agentes</strong> (12 personas),
+        <strong>Areas</strong> (8 áreas),
+        <strong>Prioridades_SLA</strong> (4 niveles de prioridad)
+        y <strong>Categorias</strong>
+        (categorías y subcategorías de incidencias).
+      </p>
+
+      <p>
+        Durante la revisión del Excel se identifican inconsistencias
+        que requieren especial atención en la preparación de datos:
+        diferencias entre mayúsculas y minúsculas en estados y
+        categorías, variantes como «Acceso y permisos» y
+        «Accesos y permisos», y denominaciones equivalentes
+        como «RRHH» y «Recursos Humanos».
+      </p>
+
+      <p>
+        También se identifican
+        <strong>342 tickets sin horas de resolución</strong>,
+        correspondientes a registros sin resultado SLA.
+        Para interpretar correctamente las métricas es necesario
+        distinguir los tickets abiertos de los evaluados y evitar
+        tratar los valores ausentes como cero.
+      </p>
+
+    </div>
+
+
+    <!-- 2. INDICADORES -->
+
+    <div class="detail-card">
+
+      <h3>2. Estructura de datos e indicadores</h3>
+
+      <p>
+        Las tablas del Excel permiten vincular cada ticket con
+        la información del agente, el área solicitante y los
+        objetivos de servicio.
+        La clave <strong>AgenteID</strong> identifica al agente
+        asociado a cada incidencia.
+      </p>
+
+      <p>
+        El análisis utiliza indicadores de volumen total,
+        tickets abiertos, porcentaje de cumplimiento e
+        incumplimiento SLA, horas promedio de resolución,
+        desviación frente al objetivo y satisfacción media.
+      </p>
+
+      <p>
+        Para calcular el porcentaje de incumplimiento SLA
+        se consideran los tickets con resultado evaluable:
+        <strong>
+          757 incumplimientos de 1.467 tickets evaluados (51,60 %)
+        </strong>.
+        Los 342 registros sin resultado no forman parte
+        de ese denominador.
+      </p>
+
+    </div>
+
+
+    <!-- 3. DASHBOARD RESUMEN -->
+
+    <div class="detail-card">
+
+      <h3>3. Dashboard: resumen general</h3>
+
+      <p>
+        La primera página ofrece una visión global del servicio
+        mediante tarjetas KPI, evolución mensual y gráficos de
+        distribución por área y asunto.
+        Incluye filtros de prioridad y agente para explorar
+        subconjuntos de incidencias.
+      </p>
+
+      <div class="project-image">
+
+        <figure class="project-figure">
+
+          <img
+            src="img/powerbi/powerbi2/powerbi1.png"
+            alt="Página Resumen del dashboard de soporte TI con indicadores, evolución mensual y distribución de tickets"
+            loading="lazy"
+          >
+
+          <figcaption>
+            Figura 1. Resumen general: indicadores de tickets,
+            evolución mensual y distribución por áreas y categorías.
+          </figcaption>
+
+        </figure>
+
+      </div>
+
+      <p>
+        Destacan <strong>1.809 tickets</strong> registrados,
+        de los cuales <strong>342 permanecen abiertos</strong>.
+        La categoría <strong>Accesos y permisos</strong>
+        concentra el mayor volumen, con
+        <strong>436 incidencias</strong>,
+        y <strong>Operaciones</strong> es el área con más
+        solicitudes, con <strong>366 tickets</strong>.
+      </p>
+
+    </div>
+
+
+    <!-- 4. DASHBOARD SLA -->
+
+    <div class="detail-card">
+
+      <h3>4. Dashboard: análisis de cumplimiento SLA</h3>
+
+      <p>
+        La segunda página compara el cumplimiento de los acuerdos
+        de nivel de servicio según prioridad y categoría.
+        Combina indicadores globales, barras apiladas,
+        comparación de horas reales frente al objetivo y una
+        matriz de calor para localizar segmentos con mayor
+        incumplimiento.
+      </p>
+
+      <div class="project-image">
+
+        <figure class="project-figure">
+
+          <img
+            src="img/powerbi/powerbi2/powerbi2.png"
+            alt="Página Análisis SLA con porcentajes de incumplimiento, tiempos de resolución y matriz de calor"
+            loading="lazy"
+          >
+
+          <figcaption>
+            Figura 2. Análisis SLA: cumplimiento por prioridad,
+            comparación de tiempos y desglose por categoría.
+          </figcaption>
+
+        </figure>
+
+      </div>
+
+      <p>
+        El <strong>51,60 %</strong> de los tickets evaluados
+        incumple el SLA.
+
+        La prioridad <strong>Baja</strong> presenta el mayor
+        porcentaje de incumplimiento
+        (<strong>58,28 %</strong>),
+        frente al <strong>42,31 %</strong> de la prioridad Crítica.
+
+        El dashboard muestra una media de
+        <strong>62,40 horas</strong> de resolución frente a
+        <strong>50,12 horas</strong> de objetivo,
+        una brecha de <strong>12,28 horas</strong>.
+      </p>
+
+      <p>
+        Este resultado sugiere revisar el seguimiento de
+        incidencias de menor prioridad, sin asumir que la
+        prioridad sea por sí sola la causa del retraso.
+      </p>
+
+    </div>
+
+
+    <!-- 5. DASHBOARD AGENTES -->
+
+    <div class="detail-card">
+
+      <h3>5. Dashboard: análisis de agentes</h3>
+
+      <p>
+        La tercera página analiza la distribución de los tickets
+        abiertos entre equipos y agentes.
+
+        Incluye un gráfico de dispersión que relaciona la
+        calificación media de satisfacción con las horas
+        promedio de resolución, así como una tabla de
+        indicadores individuales.
+      </p>
+
+      <div class="project-image">
+
+        <figure class="project-figure">
+
+          <img
+            src="img/powerbi/powerbi2/powerbi3.png"
+            alt="Página Análisis Agentes con tickets abiertos por equipo, gráfico de dispersión y tabla de agentes"
+            loading="lazy"
+          >
+
+          <figcaption>
+            Figura 3. Análisis de agentes: carga de trabajo,
+            tiempos de resolución y satisfacción.
+          </figcaption>
+
+        </figure>
+
+      </div>
+
+      <p>
+        Los <strong>12 agentes</strong> tienen tickets abiertos,
+        con una media de
+        <strong>28,50 tickets por agente</strong>.
+
+        Los equipos <strong>Soporte Nivel 2</strong> y
+        <strong>Soporte Nivel 1</strong> acumulan
+        <strong>99</strong> y <strong>85</strong>
+        tickets abiertos, respectivamente.
+
+        La calificación media general es de
+        <strong>3,66</strong>.
+      </p>
+
+      <p>
+        Esta vista facilita localizar diferencias de carga y
+        estudiar si existe alguna relación entre los tiempos
+        de resolución y las valoraciones, sin atribuir
+        automáticamente esas diferencias al desempeño individual.
+      </p>
+
+    </div>
+
+
+    <!-- RESULTADOS -->
+
+    <h2>Resultados y principales hallazgos</h2>
+
+    <div class="detail-card">
+
+      <p>
+        <strong>Incumplimiento SLA:</strong>
+        757 de los 1.467 tickets evaluados no cumplen
+        el objetivo de resolución (51,60 %).
+      </p>
+
+      <p>
+        <strong>Prioridades:</strong>
+        las incidencias de prioridad baja muestran el mayor
+        porcentaje de incumplimiento (58,28 %).
+      </p>
+
+      <p>
+        <strong>Demanda:</strong>
+        Accesos y permisos es la categoría más frecuente,
+        con 436 tickets.
+      </p>
+
+      <p>
+        <strong>Carga pendiente:</strong>
+        existen 342 tickets abiertos, concentrados
+        especialmente en los dos niveles de soporte.
+      </p>
+
+    </div>
+
+    <p>
+      Los hallazgos apuntan a oportunidades para establecer
+      alertas preventivas antes del vencimiento del SLA,
+      revisar las incidencias recurrentes de accesos y permisos
+      y equilibrar la asignación de tickets según la capacidad
+      y especialización de cada equipo.
+    </p>
+
+    <p>
+      Estas propuestas son recomendaciones derivadas del análisis,
+      no mejoras ya implementadas ni resultados de una intervención.
+    </p>
+
+
+    <!-- HERRAMIENTAS -->
+
+    <h2>Herramientas utilizadas</h2>
+
+    <p>
+      El proyecto se presenta mediante un dashboard de
+      <strong>Power BI</strong> a partir de un archivo de
+      <strong>Excel</strong>.
+
+      El análisis comprende indicadores operativos,
+      segmentación de datos y visualizaciones comparativas.
+    </p>
+
+    <div class="technologies">
+      <span>Power BI</span>
+      <span>Microsoft Excel</span>
+      <span>KPIs</span>
+      <span>Análisis SLA</span>
+      <span>Visualización interactiva</span>
+    </div>
+
+    <!-- FUENTE DE DATOS -->
+
+    <h2>Fuente de datos</h2>
+
+    <p>
+      Archivo Excel <strong>dataset_soporte_ti.xlsx</strong>,
+      facilitado como recurso de un tutorial de YouTube.
+
+      El conjunto de datos está compuesto por las hojas
+      <strong>Tickets</strong>,
+      <strong>Agentes</strong>,
+      <strong>Areas</strong>,
+      <strong>Prioridades_SLA</strong> y
+      <strong>Categorias</strong>.
+
+      El análisis corresponde a tickets creados durante 2025.
+    </p>
+
+
+    <!-- ARCHIVOS DEL PROYECTO -->
+
+    <h2>Archivos del proyecto</h2>
+
+    <p>
+      Puedes descargar los archivos utilizados en este proyecto
+      para explorar los datos y consultar el dashboard interactivo.
+    </p>
+
+    <!-- IMPORTANTE:
+         Sustituir los nombres de los archivos por los
+         correspondientes al proyecto de soporte TI.
+    -->
+
+    <a
+      href="img/powerbi/powerbi2/dataset_soporte_ti.xlsx"
+      class="project-link"
+      download
+    >
+      ↓ Descargar dataset Excel
+    </a>
+
+    <a
+      href="img/powerbi/powerbi2/Analisis Soporte TI.pbix"
+      class="project-link"
+      download
+    >
+      ↓ Descargar dashboard Power BI
+    </a>
+
+
+    <!-- VOLVER A PROYECTOS -->
+
+    <div class="project-actions">
+
+      <a
+        href="index.html#proyectos"
+        class="back-link"
+      >
+        ← Volver a mis proyectos
+      </a>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+  <p>
+    © <span id="year"></span> | Alicia Casaux Vázquez
+  </p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
